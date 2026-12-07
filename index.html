@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1220">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Log trip miles with a running total, saved on this phone.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mileage Log">
+  <title>Mileage Log</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" width="44" height="44">
+        <h1>Mileage Log</h1>
+      </div>
+    </header>
+
+    <section class="total-card" aria-live="polite">
+      <p class="total-label">Running total</p>
+      <p class="total-miles" id="totalMiles">0</p>
+      <span class="total-unit">MILES</span>
+    </section>
+
+    <button class="btn btn-primary log-btn" id="logTripBtn" type="button">Log a trip</button>
+
+    <div class="section-head">
+      <h2>Recent trips</h2>
+      <span class="count" id="entryCount"></span>
+    </div>
+    <div id="entryList"></div>
+
+    <div class="export-wrap">
+      <button class="btn btn-secondary" id="exportBtn" type="button">Export CSV</button>
+    </div>
+    <p class="footer-note">Saved on this phone only. Export a CSV if you want a backup.</p>
+  </div>
+
+  <!-- Log / edit sheet -->
+  <div class="overlay" id="formOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <h2 id="formTitle">Log a trip</h2>
+
+      <div class="segment" id="modeSegment" role="tablist" aria-label="Mileage entry mode">
+        <button type="button" id="modeTrip" aria-pressed="true">Trip miles</button>
+        <button type="button" id="modeOdo" aria-pressed="false">Odometer</button>
+      </div>
+
+      <div id="tripFields">
+        <div class="field">
+          <label for="milesInput">Miles driven</label>
+          <input class="input input-lg" id="milesInput" type="number" inputmode="decimal" step="0.1" min="0.1" placeholder="0" enterkeyhint="done">
+        </div>
+      </div>
+
+      <div id="odoFields" hidden>
+        <p class="hint" id="lastOdoHint"></p>
+        <div class="field">
+          <label for="odoInput">Current odometer</label>
+          <input class="input input-lg" id="odoInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0" enterkeyhint="done">
+        </div>
+        <div class="computed" id="odoComputed">Trip miles: <span id="odoMilesPreview">—</span></div>
+      </div>
+
+      <div class="field" id="datetimeFields" hidden>
+        <span class="field-label">Date and time</span>
+        <div class="datetime-row">
+          <input class="input" id="dateInput" type="date" aria-label="Date">
+          <input class="input" id="timeInput" type="time" aria-label="Time">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="noteInput">Note <span style="font-weight:600;color:var(--muted)">(optional)</span></label>
+        <textarea class="input" id="noteInput" maxlength="200" placeholder="Where you drove"></textarea>
+      </div>
+
+      <p class="error" id="formError" role="alert"></p>
+
+      <div class="sheet-actions">
+        <button class="btn btn-primary" id="saveBtn" type="button">Save trip</button>
+        <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm -->
+  <div class="overlay" id="deleteOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <h2 id="deleteTitle">Delete this trip?</h2>
+      <p class="hint" id="deleteDetail" style="font-size:1.05rem;color:var(--text);margin-bottom:16px;"></p>
+      <p class="hint" style="margin-bottom:16px;">This cannot be undone.</p>
+      <div class="sheet-actions">
+        <button class="btn btn-danger" id="confirmDeleteBtn" type="button">Delete trip</button>
+        <button class="btn btn-ghost" id="cancelDeleteBtn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
